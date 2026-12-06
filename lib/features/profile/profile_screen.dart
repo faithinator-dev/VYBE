@@ -1,11 +1,30 @@
 import 'package:flutter/material.dart';
+import 'package:go_router/go_router.dart';
+
+import '../../core/supabase/vybe_supabase.dart';
+import '../auth/auth_repository.dart';
 import '../../core/theme/vybe_theme.dart';
 
 class ProfileScreen extends StatelessWidget {
   const ProfileScreen({super.key});
   @override
   Widget build(BuildContext context) => Scaffold(
-    appBar: AppBar(title: const Text('Profile'), actions: [IconButton(onPressed: () {}, icon: const Icon(Icons.more_horiz))]),
+    appBar: AppBar(
+      title: const Text('Profile'),
+      actions: [
+        if (VybeSupabase.isConfigured)
+          IconButton(
+            tooltip: 'Sign out',
+            onPressed: () async {
+              await AuthRepository().signOut();
+              if (context.mounted) context.go('/auth');
+            },
+            icon: const Icon(Icons.logout_rounded),
+          )
+        else
+          IconButton(onPressed: () {}, icon: const Icon(Icons.more_horiz)),
+      ],
+    ),
     body: ListView(children: [
       Container(height: 120, decoration: const BoxDecoration(gradient: LinearGradient(begin: Alignment.topLeft, end: Alignment.bottomRight, colors: [Color(0xFF5943A4), Color(0xFF25203B), Color(0xFF1B2433)]))),
       Padding(
