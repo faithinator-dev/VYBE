@@ -1,17 +1,28 @@
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
 
+import '../core/supabase/vybe_supabase.dart';
+import '../core/theme/vybe_theme.dart';
+import '../features/auth/auth_screen.dart';
 import '../features/compose/compose_screen.dart';
 import '../features/feed/feed_screen.dart';
 import '../features/inbox/inbox_screen.dart';
 import '../features/profile/profile_screen.dart';
 import '../features/search/search_screen.dart';
-import '../core/theme/vybe_theme.dart';
 import 'widgets/main_shell.dart';
 
 final _router = GoRouter(
   initialLocation: '/',
+  redirect: (context, state) {
+    if (!VybeSupabase.isConfigured) return null;
+    final signedIn = VybeSupabase.client?.auth.currentSession != null;
+    final onAuth = state.uri.path == '/auth';
+    if (!signedIn && !onAuth) return '/auth';
+    if (signedIn && onAuth) return '/';
+    return null;
+  },
   routes: [
+    GoRoute(path: '/auth', builder: (context, state) => const AuthScreen()),
     ShellRoute(
       builder: (context, state, child) => MainShell(location: state.uri.path, child: child),
       routes: [
