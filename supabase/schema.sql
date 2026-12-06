@@ -184,7 +184,7 @@ create policy conversations_read_member on public.conversations for select to au
 create policy conversations_insert_creator on public.conversations for insert to authenticated with check(created_by=(select auth.uid()));
 create policy conversations_update_creator on public.conversations for update to authenticated using(created_by=(select auth.uid())) with check(created_by=(select auth.uid()));
 create policy members_read_self_or_creator on public.conversation_members for select to authenticated using(user_id=(select auth.uid()) or private.vybe_is_creator(conversation_id));
-create policy members_insert_self_or_creator on public.conversation_members for insert to authenticated with check(user_id=(select auth.uid()) or private.vybe_is_creator(conversation_id));
+create policy members_insert_by_creator on public.conversation_members for insert to authenticated with check(private.vybe_is_creator(conversation_id));
 create policy members_update_self on public.conversation_members for update to authenticated using(user_id=(select auth.uid())) with check(user_id=(select auth.uid()));
 create policy members_delete_self_or_creator on public.conversation_members for delete to authenticated using(user_id=(select auth.uid()) or private.vybe_is_creator(conversation_id));
 create policy messages_read_member on public.messages for select to authenticated using(private.vybe_is_member(conversation_id));
