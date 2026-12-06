@@ -37,3 +37,8 @@ lib/
     search/
     inbox/
 ```
+
+
+## Backend
+
+Supabase setup instructions and the initial database/RLS schema are in [supabase/README.md](supabase/README.md). The app stays in local-demo mode until `SUPABASE_URL` and `SUPABASE_PUBLISHABLE_KEY` are supplied through Dart defines.
